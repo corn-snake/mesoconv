@@ -39,7 +39,7 @@ function getLCEDate(feed) {
         accDayes += findleap(reDate[0]) - 427; // alr calc'd the hepoch leaps, since they're constant we don't need to run the thing twice
         if (reDate[1] < hepoch[1]) {
             accDayes -= month_aggregates[reDate[1] - 1];
-            if (isleapg(reDate[0]) && ((reDate[1] <= 2))) { accDayes -= 1; } 
+            if (isleapg(reDate[0]) && ((reDate[1] <= 2))) { accDayes -= 1; }
         }
     }
     if (reDate[1] > hepoch[1]) {
@@ -168,17 +168,17 @@ function changeBigClass(to, target="panmesos") {
     pm.classList.remove(c[0]);
 }
 function updateFace(t) {
-    let allChange = ["yuh", "nah", "may", "zaa"];
+    const allChange = ["yuh", "nah", "may", "zaa"];
     allChange.splice(allChange.indexOf(t),1);
     document.getElementById(allChange[0] + "change").checked = false;
-    document.getElementById(allChange[1] + "change").checked = false;
+    //document.getElementById(allChange[1] + "change").checked = false;
     document.getElementById(allChange[2] + "change").checked = false;
     changeBigClass(t, 'faceDisp');
     changeBigClass(t);
     document.getElementById('forcer').dispatchEvent(new Event('click'));
 }
 function getYCArr (rawc) {
-    let fullArr = [0,0,7,3,2,11]; //thebe, anixui, year-num, year-sign, month, day
+    const fullArr = [0,0,7,3,2,11]; //thebe, anixui, year-num, year-sign, month, day
     let preYear = 1762,
         i = 0,
         anwYear = 22; // year from 0; iterator
@@ -289,7 +289,7 @@ function getYCArr (rawc) {
     return fullArr;
 }
 function getYCArr_may (rawc) {
-    let fullArr = [0, 0, 7, 3, 11, 16]; //leap flag. bc that's necessary now?, dummy legacy 2, year-num, year-sign, month, day
+    const fullArr = [0, 0, 7, 3, 11, 16]; //leap flag. bc that's necessary now?, dummy legacy 2, year-num, year-sign, month, day
     let preYear = 1763,
         i = 0; // year from 0; iterator
     while (i < rawc) {
@@ -356,7 +356,7 @@ function getYCArr_may (rawc) {
     return fullArr;
 }
 function getYCArr_zaa(rawc) {
-    let fullArr = [5, 7, 2, 18]; //year-num, year-sign, month, day
+    const fullArr = [5, 7, 2, 18]; //year-num, year-sign, month, day
     let preYear = 1762,
         i = 0; // year from 0; iterator
     while (i < rawc) {
@@ -443,11 +443,11 @@ function getHyear (y) {
     }
 }*/
 function faceFix(refM, refC, refY, refZ) {
-    if(document.querySelector('#daynsign input[type=radio]:checked')['name'] == "may") {
+    /*if(document.querySelector('#daynsign input[type=radio]:checked')['name'] == "may") {
         document.getElementById('faceDisp')['src'] = faces["mayFaces"][refM[1]];
         document.getElementById('roundNum').innerHTML = specNumbers["may"][refM[0]];
         document.getElementById('round20').style['transform'] = 'rotate(-' + (18 * ((refM[1] + 5) % 20)) + 'deg)';
-    } else if (document.querySelector('#daynsign input[type=radio]:checked')['name'] == "zaa") {
+    } else */if (document.querySelector('#daynsign input[type=radio]:checked')['name'] == "zaa") {
         document.getElementById('faceDisp')['src'] = faces["zaaFaces"][refZ[1]];
         document.getElementById('roundNum').innerHTML = specNumbers["zaa"][refZ[0]];
         document.getElementById('round20').style['transform'] = 'rotate(-' + (18 * (refZ[1] % 20)) + 'deg)';
@@ -462,7 +462,7 @@ function faceFix(refM, refC, refY, refZ) {
     }
 }
 function ycFix(refM, refC, refY, refZ) {
-    if (document.querySelector('#daynsign input[type=radio]:checked')['name'] == "may") {
+    /*if (document.querySelector('#daynsign input[type=radio]:checked')['name'] == "may") {
         document.getElementById('sheet_count_days').classList.remove('zaa_act');
         document.getElementById('sheet_count_month').innerHTML = specMoons["may"][refM[4] - 1];
         document.getElementById('sheet_count_year').innerHTML = (refM[2] - 1) + " " + specSigns['may'][refM[3] - 1];
@@ -480,7 +480,7 @@ function ycFix(refM, refC, refY, refZ) {
         }
         document.getElementById('count_specs').style['display'] = "none";
         document.getElementById('spacers_mayfix').style['display'] = "";
-    } else if ((document.querySelector('#daynsign input[type=radio]:checked')['name'] == "zaa")) {
+    } else */if ((document.querySelector('#daynsign input[type=radio]:checked')['name'] == "zaa")) {
         document.getElementById('sheet_count_days').classList.add('zaa_act');
         if (refZ[2] == 14) {
             document.getElementById('sheet_count_days').classList.add('zaa_odd');

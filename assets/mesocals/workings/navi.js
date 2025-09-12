@@ -38,8 +38,8 @@ document.getElementById('forcer').addEventListener('click', () => {
     document.getElementById('naw_d_sign').innerHTML = nsigns[sr_Spit[1] - 1];
     document.getElementById('hn_d_num').innerHTML = sr_Spit_yuh[0];
     document.getElementById('hn_d_sign').innerHTML = !osigns[sr_Spit_yuh[1] - 1].startsWith("Ama") ? "An" + osigns[sr_Spit_yuh[1] - 1] : osigns[sr_Spit_yuh[1] - 1];
-    document.getElementById('may_d_num').innerHTML = sr_Spit_may[0] - 1;
-    document.getElementById('may_d_sign').innerHTML = msigns[sr_Spit_may[1] - 1];
+    //document.getElementById('may_d_num').innerHTML = sr_Spit_may[0] - 1;
+    //document.getElementById('may_d_sign').innerHTML = msigns[sr_Spit_may[1] - 1];
     document.getElementById('zaa_d_num').innerHTML = "(" + sr_Spit_zaa[0] + ")";
     if (sr_Spit_zaa[0] == 1 && (sr_Spit_zaa[1] == 10 || sr_Spit_zaa[1] == 13 || sr_Spit_zaa[1] == 18)) {
         document.getElementById('zaa_d_sign').innerHTML = prefNums["zaa"][sr_Spit_zaa[0]] + zsigns[sr_Spit_zaa[1] - 1];
@@ -71,11 +71,11 @@ document.getElementById('forcer').addEventListener('click', () => {
         /*document.getElementById('nsa_d_num').innerHTML = "";
         document.getElementById('nsa_d_sign').innerHTML = "N/A";*/
     } else if (isleapg(getHyear(parseInt(document.getElementById('year_greg').value))) && parseInt(document.getElementById('month_greg').value) == 8 && parseInt(document.getElementById('day_greg').value) == 29) {
-        document.getElementById('may_d_num').innerHTML = "";
+        /*document.getElementById('may_d_num').innerHTML = "";
         document.getElementById('may_d_sign').innerHTML = "<span class='info'>6th dead deay. The Sacred Round pauses today.</span>";
         if (document.querySelector('#daynsign input[type=radio]:checked')['name'] == "may") {
             document.getElementById('faceDisp')['src'] = "";
-        }
+        }*/
         leapcheck[0] = false;
         leapcheck[1] = true;
         leapcheck[2] = false;
