@@ -168,11 +168,10 @@ function changeBigClass(to, target="panmesos") {
     pm.classList.remove(c[0]);
 }
 function updateFace(t) {
-    const allChange = ["yuh", "nah", "may", "zaa"];
+    const allChange = ["yuh", "nah", /*"may",*/ "zaa"];
     allChange.splice(allChange.indexOf(t),1);
     document.getElementById(allChange[0] + "change").checked = false;
-    //document.getElementById(allChange[1] + "change").checked = false;
-    document.getElementById(allChange[2] + "change").checked = false;
+    document.getElementById(allChange[1] + "change").checked = false;
     changeBigClass(t, 'faceDisp');
     changeBigClass(t);
     document.getElementById('forcer').dispatchEvent(new Event('click'));
