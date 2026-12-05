@@ -1,8 +1,8 @@
 const dcountm_greg = [31,28,31,30,31,30,31,31,30,31,30,31],
     month_aggregates = [90,59,31],
-    hepoch = [1762,4,1],
-    mepoch = [2,11,7,3],
-    sepoch = [4,1],
+    hepoch = [1762,4,4],
+    //mepoch = [2,14,7,3],
+    sepoch = [7,4],
     aepoch = [0,0,6],
     nsigns = ["Mikistli", "Mas&#x0101;tl", "T&#x014d;chtli", "&Amacr;tl", "Itskwintli", "Osomahtli", "Mal&#x012b;nalli", "&Amacr;katl", "&Omacr;s&#x0113;l&#x014d;tl", "Kw&#x0101;wtli", "K&#x014d;skakw&#x0101;wtli", "Ol&#x012b;n", "Tekpatl", "Kiyawitl", "X&#x014d;chitl", "Sipaktli", "Eh&#x0113;katl", "Kalli", "Kwetspalin", "K&#x014d;&#x0101;tl"],
     osigns = ["t&uuml;", "f&auml;ni", "jwa", "dehe", "'yo", "Amatsu&#x0320;pa", "j&auml;xt'e&#x0320;i", "xithi", "hmatsani", "kaxu&#x0320;ni", "o&#x0320;ni", "kix&euml;i", "eyaxi", "'ye", "do&#x0320;ni", "tojwai", "Amand&auml;h&iuml;", "eg&uuml;", "bot&auml;ga", "k'&euml;y&auml;"],
@@ -177,7 +177,7 @@ function updateFace(t) {
     document.getElementById('forcer').dispatchEvent(new Event('click'));
 }
 function getYCArr (rawc) {
-    const fullArr = [0,0,7,3,2,11]; //thebe, anixui, year-num, year-sign, month, day
+    const fullArr = [0,0,7,3,2,14]; //thebe, anixui, year-num, year-sign, month, day
     let preYear = 1762,
         i = 0,
         anwYear = 22; // year from 0; iterator
@@ -222,8 +222,8 @@ function getYCArr (rawc) {
             fullArr[3] = (fullArr[3] + 5) % 20;
             preYear += 1;
             i += 365;
-        } else if (isleapg(preYear) && (rawc - i >= 336) && fullArr[4] == 2) {
-            i += 336;
+        } else if (isleapg(preYear) && (rawc - i >= 333) && fullArr[4] == 2) {
+            i += 333;
             preYear += 1;
             if (anwYear == 51) {
                 anwYear = 0;
@@ -247,8 +247,8 @@ function getYCArr (rawc) {
         } else if (fullArr[4] == 19 && isleapg(preYear) && (rawc - i) == 5) {
             i += 5;
             fullArr[5] = 6;
-        } else if (rawc - i >= 335 && !isleapg(preYear) && fullArr[4] == 2) {
-            i += 335;
+        } else if (rawc - i >= 332 && !isleapg(preYear) && fullArr[4] == 2) {
+            i += 332;
             preYear += 1;
             if (anwYear == 51) {
                 anwYear = 0;
@@ -273,11 +273,11 @@ function getYCArr (rawc) {
             i += 4;
             fullArr[5] = 5;
         } else if (rawc - i >= 20) {
-            let q = (rawc - i) % 20;
+            const q = (rawc - i) % 20;
             fullArr[4] += (q != 0) ? (rawc - i - q) / 20 : 1;
             i += (q != 0) ? (rawc - i - q) : 20;
-        } else if (rawc - i >= 10 && fullArr[5] == 11) {
-            i += 10;
+        } else if (rawc - i >= 7 && fullArr[5] == 14) {
+            i += 7;
             fullArr[5] = 1;
             fullArr[4] += 1;
         } else {
@@ -288,7 +288,7 @@ function getYCArr (rawc) {
     return fullArr;
 }
 function getYCArr_may (rawc) {
-    const fullArr = [0, 0, 7, 3, 11, 16]; //leap flag. bc that's necessary now?, dummy legacy 2, year-num, year-sign, month, day
+    const fullArr = [0, 0, 7, 3, 11, 19]; //leap flag. bc that's necessary now?, dummy legacy 2, year-num, year-sign, month, day
     let preYear = 1763,
         i = 0; // year from 0; iterator
     while (i < rawc) {
@@ -310,8 +310,8 @@ function getYCArr_may (rawc) {
             fullArr[3] = (fullArr[3] + 5) % 20;
             preYear += 1;
             i += 365;
-        } else if (isleapg(preYear) && rawc - i >= 151 && fullArr[4] == 11) {
-            i += 151;
+        } else if (isleapg(preYear) && rawc - i >= 148 && fullArr[4] == 11) {
+            i += 148;
             preYear += 1;
             if (fullArr[2] == 13) {
                 fullArr[2] = 1;
@@ -324,8 +324,8 @@ function getYCArr_may (rawc) {
         } else if (fullArr[4] == 19 && isleapg(preYear) && (rawc - i) == 5) {
             i += 5;
             fullArr[5] = 6;
-        } else if (rawc - i >= 150 && !isleapg(preYear) && fullArr[4] == 11) {
-            i += 150;
+        } else if (rawc - i >= 147 && !isleapg(preYear) && fullArr[4] == 11) {
+            i += 147;
             preYear += 1;
             fullArr[4] = 1;
             fullArr[5] = 1;
@@ -342,8 +342,8 @@ function getYCArr_may (rawc) {
             let q = (rawc - i) % 20;
             fullArr[4] += (q != 0) ? (rawc - i - q) / 20 : 1;
             i += (q != 0) ? (rawc - i - q) : 20;
-        } else if (rawc - i >= 5 && fullArr[5] == 16) {
-            i += 5;
+        } else if (rawc - i >= 2 && fullArr[5] == 19) {
+            i += 2;
             fullArr[5] = 1;
             fullArr[4] += 1;
         } else {
@@ -355,7 +355,7 @@ function getYCArr_may (rawc) {
     return fullArr;
 }
 function getYCArr_zaa(rawc) {
-    const fullArr = [5, 7, 2, 18]; //year-num, year-sign, month, day
+    const fullArr = [5, 7, 3, 1]; //year-num, year-sign, month, day
     let preYear = 1762,
         i = 0; // year from 0; iterator
     while (i < rawc) {
@@ -377,8 +377,8 @@ function getYCArr_zaa(rawc) {
             fullArr[1] = (fullArr[1] + 5) % 20;
             preYear += 1;
             i += 365;
-        } else if (isleapg(preYear) && rawc - i >= 330 && fullArr[2] == 2) {
-            i += 330;
+        } else if (isleapg(preYear) && rawc - i >= 327 && fullArr[2] == 2) {
+            i += 327;
             preYear += 1;
             if (fullArr[0] == 13) {
                 fullArr[0] = 1;
@@ -388,8 +388,8 @@ function getYCArr_zaa(rawc) {
             fullArr[2] = 1;
             fullArr[3] = 1;
             fullArr[1] = (fullArr[1] + 5) % 20;
-        } else if (rawc - i >= 329 && !isleapg(preYear) && fullArr[2] == 2) {
-            i += 329;
+        } else if (rawc - i >= 326 && !isleapg(preYear) && fullArr[2] == 2) {
+            i += 326;
             preYear += 1;
             fullArr[2] = 1;
             fullArr[3] = 1;
@@ -407,10 +407,6 @@ function getYCArr_zaa(rawc) {
             i += 6;
             fullArr[3] = 2;
             fullArr[2] += 1;
-        } else if (rawc - i >= 3 && fullArr[3] == 18) {
-            i += 3;
-            fullArr[3] = 1;
-            fullArr[2] += 1;
         } else if (rawc - i >= 19 && fullArr[2] == 14) {
             i += 19;
             fullArr[2] += 1;
@@ -418,7 +414,7 @@ function getYCArr_zaa(rawc) {
             i += 5;
             fullArr[2] += 1;
             fullArr[3] = 1;
-        } else if (rawc - i >= 20) {
+        } else if (rawc - i >= 20) { //very convenient that epoch day num is 1 lol
             i += 20;
             fullArr[2] += 1;
         } else {
